@@ -1,0 +1,79 @@
+# Configuration for RL Inventory & Pricing System
+
+environment:
+  max_inventory: 100
+  initial_inventory: 50
+  max_price: 15.0
+  min_price: 5.0
+  base_price: 10.0
+  base_demand: 20
+  demand_noise_std: 3.0
+  holding_cost_per_unit: 0.5
+  stockout_penalty_per_unit: 5.0
+  fixed_order_cost: 10.0
+  variable_order_cost: 2.0
+  episode_length: 90  # 90 days simulation
+
+  # Price multipliers for demand
+  price_multipliers:
+    low: 1.4      # price = 5.0
+    medium: 1.0   # price = 10.0
+    high: 0.6     # price = 15.0
+
+qlearning:
+  # State discretization
+  inventory_buckets: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+  price_levels: 3  # low, medium, high
+  demand_buckets: [0, 10, 20, 30, 40]
+
+  # Hyperparameters
+  learning_rate: 0.1
+  discount_factor: 0.95
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay: 0.9995
+  num_episodes: 50000
+
+  # Action space
+  price_actions: [-1, 0, 1]  # decrease, same, increase
+  reorder_actions: [0, 10, 20, 40]  # quantities
+
+dqn:
+  # Network architecture
+  hidden_layers: [128, 128, 64]
+  learning_rate: 0.0003
+  buffer_size: 100000
+  batch_size: 64
+  gamma: 0.95
+  tau: 0.005  # soft update parameter
+
+  # Training
+  total_timesteps: 500000
+  learning_starts: 1000
+  train_freq: 4
+  gradient_steps: 1
+  target_update_interval: 1000
+
+  # Exploration
+  exploration_fraction: 0.3
+  exploration_initial_eps: 1.0
+  exploration_final_eps: 0.05
+
+  # Evaluation
+  eval_freq: 10000
+  n_eval_episodes: 10
+
+training:
+  save_freq: 10000
+  log_interval: 100
+  seed: 42
+  verbose: 1
+
+visualization:
+  plot_style: 'seaborn-v0_8-darkgrid'
+  figure_size: [12, 8]
+  dpi: 100
+  colors:
+    qlearning: '#2E86AB'
+    dqn: '#A23B72'
+    baseline: '#F18F01'
